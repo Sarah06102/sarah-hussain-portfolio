@@ -109,7 +109,7 @@ const ExperienceCard = ({ title, company, location, term, termColor, points, ski
             <div className={`rounded-2xl p-5 ${isDarkTheme ? 'dark-card' : 'light-card'}`} style={{ transition: 'none' }}>
                 {/* Header */}
                 <div className="flex justify-between items-start mb-4">
-                    <div>
+                    <div className="text-left">
                         <h3 className="text-base font-bold">{title}</h3>
                         <p className="text-sm font-medium opacity-70">{company}</p>
                         <p className="text-xs opacity-45 mt-0.5">{location}</p>
