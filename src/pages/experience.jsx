@@ -5,6 +5,19 @@ import useLocalStorage from 'use-local-storage';
 const experienceData = [
     {
         title: "Software Engineer",
+        company: "CIBC",
+        location: "Toronto, Ontario",
+        term: "Fall 2026",
+        termColor: "indigo",
+        logo: "/logos/cibc_logo.jpeg",
+        points: [ 
+            "Developing, testing, and debuging enterprise banking application features using Java, Spring Boot, and Go.",
+            "Collaborating with developers, business analysts, and stakeholders to deliver multi-platform solutions within an Agile environment."
+        ],
+        skills: ["Java", "Spring Boot", "Go", "REST APIs", "Git", "Agile"],
+    },
+    {
+        title: "Software Engineer",
         company: "MissionPerform",
         location: "Mississauga, Ontario",
         term: "Winter 2026",
