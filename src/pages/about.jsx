@@ -99,7 +99,7 @@ export const About = () => {
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
                         <div className="text-left">
                             <p className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-0.5">Open To</p>
-                            <p className="text-sm opacity-65">Summer 2026 internships in software development, product, or data.</p>
+                            <p className="text-sm opacity-65">Summer 2027 internships in software development.</p>
                         </div>
                     </div>
                 </div>

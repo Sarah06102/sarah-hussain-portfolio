@@ -111,7 +111,7 @@ export const Home = () => {
                             View My Work
                         </a>
                         <a
-                            href="/Sarah Hussain Resume 05112026.docx.pdf"
+                            href="/Sarah Hussain Resume 08312026.docx.pdf"
                             download
                             className="px-8 py-3 rounded-full border border-indigo-500/40 font-semibold text-sm hover:border-indigo-400 hover:bg-indigo-500/10 transition-all duration-300"
                         >
