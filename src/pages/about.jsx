@@ -1,7 +1,7 @@
 import useLocalStorage from 'use-local-storage';
 
 
-const interests = ["Full-Stack Dev", "Data Analytics", "Product Management", "ML / AI", "Startups", "UX Design"];
+const interests = ["Full-Stack Dev", "Cloud Computing", "Data Engineering", "ML / AI", "API Development", "DevOps"];
 
 export const About = () => {
     const [isDarkTheme] = useLocalStorage("isDarkTheme", false);
