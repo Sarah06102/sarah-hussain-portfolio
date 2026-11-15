@@ -16,13 +16,20 @@ app.post('/api/chat', async (req, res) => {
     const { message } = req.body;
 
     try {
-        console.log("Using model: gemini-1.5-flash");
+        const model = "gemini-3.5-flash-lite";
+
+        console.log(`Using model: ${model}`);
+
         const response = await axios.post(
-            'https://generativelanguage.googleapis.com/v1beta1/models/gemini-1.5-flash-latest:generateContent',
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
             {
                 contents: [
                     {
-                        parts: [{ text: `${context}\n\nUser question: ${message}`}],
+                        parts: [
+                            {
+                                text: `${context}\n\nUser question: ${message}`,
+                            },
+                        ],
                     },
                 ],
                 generationConfig: {
@@ -34,8 +41,8 @@ app.post('/api/chat', async (req, res) => {
             },
             {
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${process.env.GEMINI_API_KEY}`,
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": process.env.GEMINI_API_KEY,
                 },
             }
         );  
