@@ -44,7 +44,7 @@ Define raw values as CSS variables on `:root` and `:root.dark`, then expose them
 | `control-primary` | `#18181a` | `#f5f4f2` |
 | `control-primary-hover` | `#2c2c2e` | `#ecebe9` |
 | `text-primary` | `#18181a` | `#ecebe9` |
-| `text-secondary` | `#787878` | `#aaa8a5` |
+| `text-secondary` | `#737373` (Palermo `#787878`, darkened to pass WCAG AA at 14px) | `#aaa8a5` |
 | `text-tertiary` | `#969696` | `#898784` |
 | `text-inverse` | `#ffffff` | `#0f0e0d` |
 | `border-gray` | `#eeeeee` | `#2e2d2b` |
@@ -98,7 +98,7 @@ Thin wrappers built with `class-variance-authority` and `clsx` (both already ins
 - `Button`: variants `primary` (control-primary fill, inverse text), `secondary` (control-bg plus `shadow-low`), `ghost` (text-secondary, control-hover on hover). Sizes `sm` (28px) and `md` (32px). Supports `as="a"` via `href`. Optional leading icon.
 - `Card`: `bg-bg-base shadow-low rounded-xl`, with hover `shadow-low-hover`.
 - `Badge`: 12px, `bg-bg-tertiary text-text-secondary rounded-md px-1.5 py-0.5`.
-- `SectionHeader`: `text-title-mini` heading, `id` for anchoring, `scroll-mt-20`.
+- `Section`: wraps a `<section id>` with `scroll-mt-16 py-12` and a `text-title-mini` `<h2>`.
 - `Input` / `Textarea`: control-bg plus `shadow-low`, focus `shadow-focus`, tertiary placeholder.
 - `StatusDot`: green dot with a soft pulse ring, plus a label.
 
@@ -107,14 +107,14 @@ Thin wrappers built with `class-variance-authority` and `clsx` (both already ins
 The page container is `mx-auto max-w-[720px] px-4 sm:px-6`. Sections are spaced with `py-12` and separated by whitespace, not borders. All text is left-aligned (remove `#root { text-align: center }`).
 
 - **NavBar:** sticky, `h-14`, `bg-bg-header backdrop-blur`, bottom border only after scrolling. Left: "Sarah Hussain" (body, semibold). Right: section links (ghost, text-secondary, primary on hover), theme toggle, and a "Resume" primary `sm` button. Below `md`, the links collapse into a menu button that opens a full-width sheet under the bar. Use one resume path constant for both the navbar and the hero (they currently differ).
-- **Hero** (`pt-20 pb-12`, not full-screen): the typewriter writes "Hi, I'm Sarah Hussain" in `text-title` with an accent-colored cursor and click-to-replay. Below it: the one-line summary (text-secondary, body-spaced) and a `StatusDot` reading "Open to Summer 2027 internships" (placeholder, to confirm). Then a row with the Resume (primary) button and GitHub, LinkedIn and Email (secondary, icon plus label) buttons. The scroll indicator is removed.
+- **Hero** (`pt-20 pb-12`, not full-screen): the typewriter writes "Hi, I'm Sarah Hussain" in `text-title` with an accent-colored cursor and click-to-replay. Below it: the one-line summary (text-secondary, body-spaced) and a `StatusDot` reading "Open to Summer 2027 internships in software development" (moved from About). Then a row with the Resume (primary) button and GitHub, LinkedIn and Email (secondary, icon plus label) buttons. The scroll indicator is removed.
 - **About:** a short paragraph or two plus the existing interests, shown as a compact inline list or badges.
 - **Experience:** a list with one row per role: a 36px logo in a rounded square that flips on hover, company (body, medium, primary) and role (text-secondary), with dates right-aligned (body-small, tertiary). Clicking a row expands its bullets via a height transition, with a chevron indicator. The first role starts expanded.
-- **Projects:** a `sm:grid-cols-2` grid of `Card`s: a 16:9 image with a top radius, title, one-line description, tag `Badge`s, and GitHub/demo ghost buttons. Delete the leftover `.slick-*` / `*-slider` CSS (no component uses it); `react-slick` and `slick-carousel` stay installed but unused (remove in a later cleanup).
+- **Projects:** a `sm:grid-cols-2` grid of `Card`s (there are no images or demo links): title, an "In progress" accent badge where relevant, description, tag `Badge`s, and a GitHub link. "Currently building" is a small subheading inside the same section; the framer-motion spotlight is removed. Delete the leftover `.slick-*` / `*-slider` CSS (no component uses it); `react-slick` and `slick-carousel` stay installed but unused (remove in a later cleanup).
 - **Skills:** two marquee rows of flat pills (`shadow-low`, 13px, brand-colored icon), with edges faded by `mask-image: linear-gradient(...)`, paused on hover. Respect `prefers-reduced-motion` by stopping the animation and letting the rows wrap.
 - **Contact:** a single `Card` holding Name, Email and Message fields and a primary "Send" button. The EmailJS logic is unchanged. Success and error messages use green and red text tokens.
 - **Footer:** one line: © year, name, and a small icon-link row. Tertiary text.
-- **Chatbot:** a 44px floating circular `control-primary` button bottom-right. The panel is `bg-bg-base shadow-medium rounded-2xl`, 360×520 (full-width sheet on mobile). The header has a title and close ghost button; user messages are `control-primary` with inverse text, bot messages are `bg-tertiary` with primary text; suggested prompts are secondary `sm` buttons; the input row uses `Input` plus an icon button. Logic and API calls are unchanged.
+- **Chatbot:** a 44px floating circular `control-primary` button bottom-right. The panel is `bg-bg-base shadow-medium rounded-2xl`, 360×520 (full-width sheet on mobile). The header has a title and close ghost button; user messages are `control-primary` with inverse text, bot messages are `bg-tertiary` with primary text; suggested prompts are secondary `sm` buttons; the input row uses `Input` plus an icon button. The API endpoint and payload are unchanged. The two duplicate send paths (input and suggested prompts) merge into one `sendMessage(text)`, and the never-attached `chatRef` scroll sentinel gets attached so the panel auto-scrolls.
 
 ## 5. Motion
 
@@ -124,10 +124,10 @@ The page container is `mx-auto max-w-[720px] px-4 sm:px-6`. Sections are spaced 
 
 ## 6. Verification
 
-- `npm run lint` and `npm run build` pass.
+- `npm run build` passes. `npm run lint` already fails on `main` (6 errors in `vite.config.js`, `chatbot-backend/`, `contact.jsx`, `projects.jsx`, and `Chatbot.jsx`), so the bar is: no new lint errors, and the three `src/` errors go away.
 - Run the dev server and screenshot light and dark mode at 375px and 1280px. Check each section, the navbar mobile sheet, the theme toggle (no flash on reload), the typewriter replay, the marquee pause, the logo flip, the Experience expand/collapse, the chatbot open/send (with the backend running), and the contact form validation.
 - No horizontal scroll at 375px.
 
 ## Open items
 
-- Confirm the status line text ("Open to Summer 2027 internships" is a placeholder).
+None.
