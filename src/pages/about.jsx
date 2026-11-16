@@ -21,18 +21,13 @@ export const About = () => {
         <Section id="About" title="About">
             <div className="space-y-3 text-body-spaced text-text-secondary">
                 <p>
-                    I'm <span className="font-medium text-text-primary">Sarah Hussain</span>, a
-                    Management Engineering student at the University of Waterloo. I build
-                    thoughtful and tech-powered solutions, from full-stack apps to data dashboards.
+                    I like building the parts of a product people rely on, from APIs and cloud
+                    infrastructure to the interfaces on top of them.
                 </p>
                 <p>
-                    My background blends engineering, design, and business, giving me a
-                    systems-level mindset and a bias toward execution. I have shipped frontend
-                    experiences in React and backend workflows in Python, Node.js, and SQL.
-                </p>
-                <p>
-                    I am always looking for high-impact projects where I can grow fast and
-                    contribute to teams that care about both people and product.
+                    I've worked across the stack, from mobile apps at an early-stage startup to
+                    enterprise systems at a bank. Management Engineering adds the business side,
+                    so I think about why a feature matters, not just how to build it.
                 </p>
             </div>
 

@@ -36,8 +36,8 @@ export const Home = () => {
                     </h1>
 
                     <p className="mt-3 max-w-[560px] text-body-spaced text-text-secondary">
-                        Management Engineering student @ the University of Waterloo - building
-                        tech-powered solutions from full-stack apps to data dashboards.
+                        Management Engineering student at Waterloo. I build backend services and
+                        full-stack apps, with a focus on APIs and cloud infrastructure.
                     </p>
 
                     <StatusDot className="mt-4">Open to Summer 2027 internships in software development</StatusDot>
