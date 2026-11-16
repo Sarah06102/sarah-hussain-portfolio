@@ -1,6 +1,7 @@
-import { Code, Github, Clock } from 'lucide-react';
-import useLocalStorage from 'use-local-storage';
-import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { ArrowUpRight, Github } from 'lucide-react';
+import { Section } from '../components/ui/section';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
 
 const ProjectData = [
     {
@@ -48,122 +49,40 @@ const InProgressProjectData = [
     },
 ];
 
-const gradientBar = 'linear-gradient(90deg, #6366f1, #a855f7, #e879f9)';
-
-const SpotlightCard = ({ project, isDarkTheme, isInProgress }) => {
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const handleMouseMove = ({ currentTarget, clientX, clientY }) => {
-        const { left, top } = currentTarget.getBoundingClientRect();
-        mouseX.set(clientX - left);
-        mouseY.set(clientY - top);
-    };
-
-    const spotBg = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(168,85,247,0.13), transparent 80%)`;
-
-    return (
-        <div
-            onMouseMove={handleMouseMove}
-            className={`relative group rounded-2xl overflow-hidden flex flex-col card-transform hover:shadow-2xl cursor-default ${isDarkTheme ? 'dark-card-projects' : 'light-card-projects'}`}
-        >
-            {/* Mouse spotlight overlay */}
-            <motion.div
-                className="absolute inset-0 pointer-events-none rounded-2xl z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: spotBg }}
-            />
-
-            {/* Gradient top bar */}
-            <div className="h-px w-full flex-shrink-0" style={{ background: gradientBar }} />
-
-            <div className="relative z-10 p-6 flex flex-col flex-1">
-                {/* Header */}
-                <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-2.5">
-                        <div className="p-1.5 rounded-lg" style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.25)' }}>
-                            <Code size={14} className="text-indigo-400" />
-                        </div>
-                        <h3 className="text-base font-bold">{project.name}</h3>
-                    </div>
-                    {isInProgress && (
-                        <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full whitespace-nowrap ml-2 flex-shrink-0 font-medium"
-                            style={{ background: 'rgba(234,179,8,0.12)', border: '1px solid rgba(234,179,8,0.25)', color: '#fbbf24' }}>
-                            <Clock size={9} /> In Progress
-                        </span>
-                    )}
-                </div>
-
-                {/* Description */}
-                <p className="text-sm leading-relaxed opacity-60 mb-5 flex-1 text-left">
-                    {project.description}
-                </p>
-
-                {/* Skill tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                    {project.skills.map((skill, i) => (
-                        <span key={i} className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${isDarkTheme ? 'dark-projects-skills' : 'light-projects-skills'}`}>
-                            {skill}
-                        </span>
-                    ))}
-                </div>
-
-                {/* GitHub */}
-                {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-fuchsia-400 transition-colors mt-auto group/link w-fit">
-                        <Github size={13} className="group-hover/link:scale-110 transition-transform" />
-                        View on GitHub
-                    </a>
-                )}
-            </div>
+const ProjectCard = ({ project, inProgress }) => (
+    <Card interactive className="flex flex-col p-4">
+        <div className="flex items-start justify-between gap-3">
+            <h3 className="text-body font-semibold text-text-primary">{project.name}</h3>
+            {inProgress && <Badge tone="accent">In progress</Badge>}
         </div>
-    );
-};
-
-const SectionHeading = ({ chip, line1, accent }) => (
-    <div className="text-center mb-14">
-        <div className="flex justify-center mb-4">
-            <span className="section-chip">{chip}</span>
+        <p className="mt-1.5 flex-1 text-body-small leading-5 text-text-secondary">{project.description}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
         </div>
-        <h2 className="text-3xl md:text-5xl font-black">
-            {line1}{' '}
-            <span className="grad-text">{accent}</span>
-        </h2>
-    </div>
+        {project.github && (
+            <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex w-fit items-center gap-1 text-body-small font-medium text-text-secondary transition-colors duration-150 hover:text-accent"
+            >
+                <Github size={13} /> GitHub <ArrowUpRight size={12} />
+            </a>
+        )}
+    </Card>
 );
 
 export const Projects = () => {
-    const [isDarkTheme] = useLocalStorage("isDarkTheme", false);
-
     return (
-        <>
-            <section id="Projects" className="py-32 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-black mb-16">
-                        Things I've{' '}
-                        <span className="grad-text">Built</span>
-                    </h2>
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {ProjectData.map((p, i) => (
-                            <SpotlightCard key={i} project={p} isDarkTheme={isDarkTheme} />
-                        ))}
-                    </div>
-                </div>
-            </section>
+        <Section id="Projects" title="Projects">
+            <div className="grid gap-3 sm:grid-cols-2">
+                {ProjectData.map(p => <ProjectCard key={p.name} project={p} />)}
+            </div>
 
-            <section className="pb-32 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-black mb-16">
-                        Currently{' '}
-                        <span className="grad-text">Building</span>
-                    </h2>
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {InProgressProjectData.map((p, i) => (
-                            <SpotlightCard key={i} project={p} isDarkTheme={isDarkTheme} isInProgress />
-                        ))}
-                    </div>
-                </div>
-            </section>
-        </>
+            <h3 className="mt-8 mb-3 text-body-small font-medium text-text-tertiary">Currently building</h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+                {InProgressProjectData.map(p => <ProjectCard key={p.name} project={p} inProgress />)}
+            </div>
+        </Section>
     );
 };
