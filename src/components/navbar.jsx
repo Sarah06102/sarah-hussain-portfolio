@@ -1,91 +1,74 @@
-import { useState, useEffect } from 'react'
-import { ToggleBtn } from './togglebtn';
-import { Menu, X } from 'lucide-react'; 
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import clsx from 'clsx'
+import { ToggleBtn } from './togglebtn'
+import { Button } from './ui/button'
+import { RESUME_URL } from '../data/links'
+
+const navItems = [
+    { name: "About", href: "#About" },
+    { name: "Experience", href: "#Experience" },
+    { name: "Projects", href: "#Projects" },
+    { name: "Skills", href: "#Skills" },
+    { name: "Contact", href: "#Contact" },
+];
 
 export const NavBar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
-    const [isMainOpen, setMainOpen] = useState(false);
-    
-    const navItems = [
-        {name: "Home", href: "#Home"},
-        {name: "About", href: "#About"},
-        {name: "Skills", href: "#Skills"},
-        {name: "Projects", href: "#Projects"},
-        {name: "Experience", href: "#Experience"},
-        {name: "Contact", href: "#Contact"},
-    ];
-    const resumeLink = { name: "Resume", href: "/Sarah Hussain Resume 05112026.docx.pdf", download: true };
-
+    const [isMenuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => { window.removeEventListener('scroll', handleScroll); 
-        };
+        const handleScroll = () => setIsScrolled(window.scrollY > 10);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    useEffect(() => {
-        if (isMainOpen) {
-          document.body.style.position = 'fixed';
-          document.body.style.top = `-${window.scrollY}px`;
-          document.body.style.width = '100%';
-        } else {
-          const scrollY = document.body.style.top;
-          document.body.style.position = '';
-          document.body.style.top = '';
-          document.body.style.width = '';
-          window.scrollTo(0, -parseInt(scrollY || '0'));
-        }
-    }, [isMainOpen]);
-
-    
     return (
-        <nav className={`fixed pr-10 w-full transition-all duration-300 border-b border-neutral-700/30 z-5 ${ isScrolled ? 'py-5 bg-background/80 backdrop-blur-3xl shadow-xs' : 'py-5'}`}>
-            <div className = "flex justify-between items-center px-6 pr-22 pt-1">
-                {/* Logo */}
-                <a className="font-bold text-2xl flex text-primary items-center gap-1 animate-fade-in" href="#Home">
-                    <span className="text-glow text-foreground"> Sarah Hussain </span>
-                    <span className="text-indigo-400">Portfolio</span>
-                </a>
-                {/* Nav Links + Toggle */}
-                <div className="flex items-center gap-6">
-                    <div className="hidden md:flex space-x-8 items-center">
-                        {navItems.map((item, key) => (
-                            <a key={key} href={item.href} className="text-foreground/80 hover:text-indigo-400 transition-colors duration-50" >
-                                {item.name}
-                            </a>
-                        ))}
-                            <a href={resumeLink.href} download={resumeLink.download} className="bg-indigo-300 text-black text-sm px-4 py-2 rounded hover:bg-indigo-400 transition">
-                                {resumeLink.name}
-                            </a>
-                    </div> 
-                    <div className="flex items-center gap-2 ml-4"> 
-                        <ToggleBtn />
-                    </div>
+        <nav className={clsx(
+            'sticky top-0 z-30 border-b bg-bg-header backdrop-blur-md transition-colors duration-150',
+            isScrolled || isMenuOpen ? 'border-border-gray' : 'border-transparent'
+        )}>
+            <div className="mx-auto flex h-14 max-w-[720px] items-center justify-between px-4 sm:px-6">
+                <a href="#Home" className="text-body font-semibold text-text-primary">Sarah Hussain</a>
 
-                    {/* Menu Toggle on Mobile */} 
-                    <a href={resumeLink.href} download={resumeLink.download} className="top-5.5 right-20 bg-indigo-300 text-black text-sm px-4 py-2 rounded hover:bg-indigo-400 transition md:hidden" onClick={() => setMainOpen(false)}>
-                        {resumeLink.name}
-                    </a>
-                    <button id="menu" className="md:hidden p-1 text-foreground z-60" onClick={() => setMainOpen((prev) => !prev)} aria-label={isMainOpen ? "Close Menu" : "Open Menu"}>
-                        {isMainOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
+                <div className="flex items-center gap-1">
+                    <div className="hidden items-center md:flex">
+                        {navItems.map(item => (
+                            <Button key={item.name} variant="ghost" size="sm" href={item.href}>{item.name}</Button>
+                        ))}
+                    </div>
+                    <ToggleBtn />
+                    <Button variant="primary" size="sm" href={RESUME_URL} download className="ml-1">Resume</Button>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="md:hidden"
+                        onClick={() => setMenuOpen(open => !open)}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMenuOpen}
+                    >
+                        {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
+                    </Button>
                 </div>
             </div>
-                    
-                {/* Mobile overlay menu */}
-                <div className={`fixed top-0 left-0 w-full h-full bg-background/80 backdrop-blur-md z-50 flex items-center justify-center px-4 transition-all duration-300 ${isMainOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-                    <div className="flex flex-col space-y-8 items-center text-xl max-h-[90vh] overflow-y-auto">
-                        {navItems.map((item, key) => (
-                            <a key={key} href={item.href} className="text-foreground/80 hover:text-indigo-400 transition-colors duration-50" onClick={() => setMainOpen(false)}>
+
+            {isMenuOpen && (
+                <div className="border-t border-border-gray bg-bg-base md:hidden">
+                    <div className="mx-auto flex max-w-[720px] flex-col px-4 py-2">
+                        {navItems.map(item => (
+                            <a
+                                key={item.name}
+                                href={item.href}
+                                onClick={() => setMenuOpen(false)}
+                                className="rounded-lg px-2 py-2.5 text-body text-text-secondary hover:bg-control-hover hover:text-text-primary"
+                            >
                                 {item.name}
                             </a>
                         ))}
-                        <ToggleBtn />
                     </div>
                 </div>
-    </nav>
-  );
+            )}
+        </nav>
+    );
 };

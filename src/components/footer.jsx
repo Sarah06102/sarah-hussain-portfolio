@@ -1,18 +1,24 @@
-import { ArrowUp, Heart } from "lucide-react";
+import { ArrowUp, Github, Linkedin } from "lucide-react";
+import { Button } from "./ui/button";
+import { GITHUB_URL, LINKEDIN_URL } from "../data/links";
 
 export const Footer = () => {
     return (
-        <footer className="py-8 px-8 border-t border-indigo-500/15 flex flex-wrap justify-between items-center gap-4">
-            <p className="text-xs opacity-40">
-                &copy; {new Date().getFullYear()} Sarah Hussain — Built with React & Tailwind CSS
+        <footer className="mt-12 flex items-center justify-between border-t border-border-gray py-6">
+            <p className="text-body-small text-text-tertiary">
+                &copy; {new Date().getFullYear()} Sarah Hussain
             </p>
-            <a
-                href="#Home"
-                className="p-2 rounded-full border border-indigo-500/25 hover:border-indigo-400/60 hover:bg-indigo-500/10 text-indigo-400 transition-all duration-300"
-                aria-label="Back to top"
-            >
-                <ArrowUp size={16} />
-            </a>
+            <div className="flex items-center">
+                <Button variant="ghost" size="icon" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <Github size={15} />
+                </Button>
+                <Button variant="ghost" size="icon" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <Linkedin size={15} />
+                </Button>
+                <Button variant="ghost" size="icon" href="#Home" aria-label="Back to top">
+                    <ArrowUp size={15} />
+                </Button>
+            </div>
         </footer>
     );
 };
