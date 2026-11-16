@@ -1,6 +1,8 @@
-import React from 'react';
-import { Briefcase } from "lucide-react";
-import useLocalStorage from 'use-local-storage';
+import { useId, useState } from 'react';
+import { Briefcase, ChevronDown } from "lucide-react";
+import clsx from 'clsx';
+import { Section } from '../components/ui/section';
+import { Badge } from '../components/ui/badge';
 
 const experienceData = [
     {
@@ -8,7 +10,6 @@ const experienceData = [
         company: "CIBC",
         location: "Toronto, Ontario",
         term: "Fall 2026",
-        termColor: "indigo",
         logo: "/logos/cibc_logo.jpeg",
         points: [ 
             "Developing, testing, and debuging enterprise banking application features using Java, Spring Boot, and Go.",
@@ -21,7 +22,6 @@ const experienceData = [
         company: "MissionPerform",
         location: "Mississauga, Ontario",
         term: "Winter 2026",
-        termColor: "indigo",
         logo: "/logos/missionperform_logo.jpeg",
         points: [
             "Drive development of high-impact features for a mobile-first React Native + MERN platform, collaborating with executive leadership.",
@@ -35,7 +35,6 @@ const experienceData = [
         company: "teaBOT (YC S15)",
         location: "Remote",
         term: "Fall 2025",
-        termColor: "violet",
         logo: "/logos/myteabot_logo.jpeg",
         points: [
             "Migrated backend services from AWS Elastic Beanstalk to AWS Lambda and API Gateway to improve scalability and reduce infrastructure costs.",
@@ -49,7 +48,6 @@ const experienceData = [
         company: "Westonview Partners",
         location: "Remote",
         term: "Summer 2025",
-        termColor: "purple",
         logo: "/logos/westonviewpartners_logo.jpeg",
         points: [
             "Conducted industry research and profiled acquisition targets using Excel and databases to support deal sourcing, outreach, and preliminary financial analysis.",
@@ -63,7 +61,6 @@ const experienceData = [
         company: "Shomigo",
         location: "Remote",
         term: "Fall 2024",
-        termColor: "indigo",
         logo: "/logos/shopshomigo_logo.jpeg",
         logoScale: "zoomed-out",
         points: [
@@ -78,7 +75,6 @@ const experienceData = [
         company: "Ambitious Labs",
         location: "Remote",
         term: "Summer 2024",
-        termColor: "violet",
         logo: "/logos/the_ambitious_app_logo.jpeg",
         logoScale: "zoomed-in",
         points: [
@@ -88,88 +84,76 @@ const experienceData = [
     },
 ];
 
-const termColors = {
-    indigo: "bg-indigo-500/15 text-indigo-300 border border-indigo-500/25",
-    violet: "bg-violet-500/15 text-violet-300 border border-violet-500/25",
-    purple: "bg-purple-500/15 text-purple-300 border border-purple-500/25",
-};
+const logoScales = { "zoomed-out": "scale-98", "zoomed-in": "scale-110" };
 
-const ExperienceCard = ({ title, company, location, term, termColor, points, skills, logo, logoScale }) => {
-    const [isDarkTheme] = useLocalStorage("isDarkTheme", false);
+const LogoFlip = ({ logo, company, logoScale }) => (
+    <div className="flip-perspective shrink-0" aria-hidden="true">
+        <div className="flip-card relative h-9 w-9">
+            <div className="flip-face absolute inset-0 flex items-center justify-center rounded-lg bg-bg-tertiary text-text-secondary">
+                <Briefcase size={15} />
+            </div>
+            <div className="flip-face flip-back absolute inset-0 overflow-hidden rounded-lg bg-bg-base shadow-low">
+                <img src={logo} alt={`${company} logo`} className={clsx("h-full w-full object-cover", logoScales[logoScale] ?? "scale-100")} />
+            </div>
+        </div>
+    </div>
+);
+
+const ExperienceItem = ({ title, company, location, term, points, skills, logo, logoScale, defaultOpen }) => {
+    const [open, setOpen] = useState(defaultOpen);
+    const panelId = useId();
 
     return (
-        <div className={`relative pl-8 border-l-2 border-indigo-500/40 ml-5 mb-8 ${isDarkTheme ? 'dark-card-experience' : 'light-card-experience'}`}>
-
-            {/* Timeline dot with flip card logo */}
-            <div className="absolute -left-5 flip-perspective">
-                <button type="button" aria-label={company} className="flip-card-hover focus:outline-none">
-                    <div className="relative w-9 h-9 rounded-full bg-indigo-500 flip-card">
-                        <div className="absolute inset-0 flex items-center justify-center flip-face">
-                            <Briefcase className="w-4 h-4 text-white" />
-                        </div>
-                        <div className="absolute inset-0 rounded-full flip-face flip-back overflow-hidden">
-                            <img
-                                src={logo}
-                                alt={`${company} logo`}
-                                className={`w-full h-full object-cover ${logoScale === "zoomed-out" ? "scale-98" : logoScale === "zoomed-in" ? "scale-110" : "scale-100"}`}
-                            />
-                        </div>
+        <li>
+            <div className="flip-card-hover -mx-2 flex items-start gap-3 rounded-xl px-2 py-2.5 transition-colors duration-150 hover:bg-bg-secondary">
+                <LogoFlip logo={logo} company={company} logoScale={logoScale} />
+                <button
+                    type="button"
+                    onClick={() => setOpen(o => !o)}
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    className="flex min-w-0 flex-1 cursor-pointer items-start justify-between gap-4 text-left focus-visible:outline-none"
+                >
+                    <div className="min-w-0">
+                        <p className="text-body font-medium text-text-primary">{company}</p>
+                        <p className="text-body-small text-text-secondary">{title} · {location}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2 pt-0.5">
+                        <span className="text-body-small tabular-nums text-text-tertiary">{term}</span>
+                        <ChevronDown size={14} className={clsx("text-text-tertiary transition-transform duration-150", open && "rotate-180")} />
                     </div>
                 </button>
             </div>
 
-            {/* Glass card body */}
-            <div className={`rounded-2xl p-5 ${isDarkTheme ? 'dark-card' : 'light-card'}`} style={{ transition: 'none' }}>
-                {/* Header */}
-                <div className="flex justify-between items-start mb-4">
-                    <div className="text-left">
-                        <h3 className="text-base font-bold">{title}</h3>
-                        <p className="text-sm font-medium opacity-70">{company}</p>
-                        <p className="text-xs opacity-45 mt-0.5">{location}</p>
+            <div
+                id={panelId}
+                inert={!open}
+                className={clsx("grid transition-[grid-template-rows] duration-200 ease-out", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
+            >
+                <div className="overflow-hidden">
+                    <div className="pb-4 pl-12 pr-2">
+                        <ul className="list-disc space-y-1 pl-4 text-body-spaced text-text-secondary marker:text-text-tertiary">
+                            {points.map((point, i) => <li key={i}>{point}</li>)}
+                        </ul>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                            {skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
+                        </div>
                     </div>
-                    <span className={`text-xs px-3 py-1 rounded-full font-medium whitespace-nowrap ml-3 flex-shrink-0 ${termColors[termColor] || termColors.indigo}`}>
-                        {term}
-                    </span>
-                </div>
-
-                {/* Bullet points */}
-                <ul className="space-y-1.5 mb-4">
-                    {points.map((point, i) => (
-                        <li key={i} className="flex gap-2 text-sm opacity-70 text-left">
-                            <span className="text-indigo-400 flex-shrink-0 mt-0.5">▸</span>
-                            {point}
-                        </li>
-                    ))}
-                </ul>
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-2">
-                    {skills.map((skill, i) => (
-                        <span key={i} className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${isDarkTheme ? 'dark-projects-skills' : 'light-projects-skills'}`}>
-                            {skill}
-                        </span>
-                    ))}
                 </div>
             </div>
-        </div>
+        </li>
     );
 };
 
 const Experience = () => {
     return (
-        <section id="Experience" className="py-32 px-4">
-            <div className="max-w-4xl mx-auto">
-                {/* Section label */}
-                <h2 className="text-3xl md:text-5xl font-black text-center mb-16">
-                    Where I've{" "}
-                    <span className="grad-text">Worked</span>
-                </h2>
-
+        <Section id="Experience" title="Experience">
+            <ul>
                 {experienceData.map((exp, i) => (
-                    <ExperienceCard key={i} {...exp} />
+                    <ExperienceItem key={exp.company} {...exp} defaultOpen={i === 0} />
                 ))}
-            </div>
-        </section>
+            </ul>
+        </Section>
     );
 };
 
