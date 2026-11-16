@@ -1,8 +1,7 @@
 import { Section } from '../components/ui/section';
 import { Badge } from '../components/ui/badge';
 
-const interests = ["Full-Stack Dev", "Cloud Computing", "Data Engineering", "ML / AI", "API Development", "DevOps"];
-const strengths = ["Builder", "Problem Solver", "Systems Thinker"];
+const interests = ["Backend Systems", "APIs", "Cloud Infrastructure", "Developer Tools", "Full-Stack Apps"];
 const stats = [
     { value: "5+", label: "Projects" },
     { value: "4", label: "Internships" },
@@ -48,11 +47,6 @@ export const About = () => {
                 <Row label="Interests">
                     <div className="flex flex-wrap gap-1.5">
                         {interests.map(i => <Badge key={i}>{i}</Badge>)}
-                    </div>
-                </Row>
-                <Row label="Strengths">
-                    <div className="flex flex-wrap gap-1.5">
-                        {strengths.map(s => <Badge key={s}>{s}</Badge>)}
                     </div>
                 </Row>
             </div>
