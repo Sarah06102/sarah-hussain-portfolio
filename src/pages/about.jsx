@@ -4,7 +4,7 @@ import { Badge } from '../components/ui/badge';
 const interests = ["Backend Systems", "APIs", "Cloud Infrastructure", "Developer Tools", "Full-Stack Apps"];
 const stats = [
     { value: "5+", label: "Projects" },
-    { value: "4", label: "Internships" },
+    { value: "5", label: "Internships" },
     { value: "3+", label: "Years coding" },
 ];
 
