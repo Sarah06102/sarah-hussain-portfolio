@@ -23,20 +23,21 @@ app.post('/api/chat', async (req, res) => {
         const response = await axios.post(
             `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
             {
+                system_instruction: {
+                    parts: [{ text: context }],
+                },
+            
                 contents: [
                     {
-                        parts: [
-                            {
-                                text: `${context}\n\nUser question: ${message}`,
-                            },
-                        ],
+                        role: "user",
+                        parts: [{ text: message }],
                     },
                 ],
+            
                 generationConfig: {
-                    temperature: 0.9,
-                    topK: 40,
-                    topP: 1,
-                    maxOutputTokens: 300,
+                    temperature: 0.4,
+                    topP: 0.8,
+                    maxOutputTokens: 120,
                 },
             },
             {

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, } from 'react';
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import useLocalStorage from 'use-local-storage';
+import ReactMarkdown from "react-markdown";
 
 export default function Chatbot() {
     const [messages, setMessages] = useState([]);
@@ -88,7 +89,7 @@ export default function Chatbot() {
                             <div className="flex-1 overflow-y-auto p-3 space-y-2 flex flex-col">
                                 {messages.map((msg, i) => (
                                     <div key={i} className={`text-sm p-2 rounded-md w-fit whitespace-pre-wrap break-words ${ msg.role === 'user' ? isDarkTheme ? 'chatbot-message-user-dark self-end text-left' : 'chatbot-message-user-light self-end text-left' : isDarkTheme ? 'chatbot-message-bot-dark self-start text-left' : 'chatbot-message-bot-light self-start text-left' }`}>
-                                        {msg.content}
+                                        <ReactMarkdown>{msg.content}</ReactMarkdown>
                                     </div>
                                 ))}
                                 {loading && (
