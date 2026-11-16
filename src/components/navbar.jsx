@@ -26,8 +26,8 @@ export const NavBar = () => {
 
     return (
         <nav className={clsx(
-            'sticky top-0 z-30 border-b bg-bg-header backdrop-blur-md transition-colors duration-150',
-            isScrolled || isMenuOpen ? 'border-border-gray' : 'border-transparent'
+            'sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-200',
+            isScrolled || isMenuOpen ? 'border-border-gray bg-bg-header backdrop-blur-md' : 'border-transparent bg-transparent'
         )}>
             <div className="mx-auto flex h-14 max-w-[720px] items-center justify-between px-4 sm:px-6">
                 <a href="#Home" className="text-body font-semibold text-text-primary">Sarah Hussain</a>
