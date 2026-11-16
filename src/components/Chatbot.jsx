@@ -1,8 +1,20 @@
-import { useState, useEffect, useRef, } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
-import useLocalStorage from 'use-local-storage';
 import ReactMarkdown from "react-markdown";
+import { ArrowUp, MessageCircle, X } from 'lucide-react';
+import clsx from 'clsx';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+
+const MotionDiv = motion.div;
+
+const GREETING = "Hi there! Welcome to Sarah's portfolio. How can I help you learn more about her work and experience?";
+const PROMPTS = [
+    'Tell me about Sarah',
+    'What projects has she done?',
+    'What is Management Engineering?',
+];
 
 export default function Chatbot() {
     const [messages, setMessages] = useState([]);
@@ -10,137 +22,114 @@ export default function Chatbot() {
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const chatRef = useRef(null);
-    const [isDarkTheme] = useLocalStorage("isDarkTheme", false);
 
-    const sendMessage = async () => {
-        if (!input.trim()) return;
+    const sendMessage = async (text) => {
+        if (!text.trim() || loading) return;
 
-        const userMessage = { role: 'user', content: input };
         setInput('');
-        setMessages((prev) => [...prev, userMessage]);
+        setMessages((prev) => [...prev, { role: 'user', content: text }]);
         setLoading(true);
 
         try {
-            const res = await axios.post('https://chatbot-476r.onrender.com/api/chat', {
-                message: input,
-            });
-
-            const assistantMessage = {
-                role: 'assistant',
-                content: res.data.reply || 'No reply from Gemini.',
-            };
-
-            setMessages((prev) => [...prev, assistantMessage]);
-            setInput('');
-            
+            const res = await axios.post('https://chatbot-476r.onrender.com/api/chat', { message: text });
+            setMessages((prev) => [...prev, { role: 'assistant', content: res.data.reply || 'No reply from Gemini.' }]);
         } catch (err) {
             console.error('Frontend error:', err);
-            setMessages((prev) => [
-                ...prev,
-                { role: 'assistant', content: 'Gemini failed to reply.' },
-            ]);
+            setMessages((prev) => [...prev, { role: 'assistant', content: 'Gemini failed to reply.' }]);
         } finally {
             setLoading(false);
         }
     };
 
     useEffect(() => {
-        chatRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages]);
+        chatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, [messages, loading]);
 
     useEffect(() => {
-        if (open && messages.length === 0) {
-            setMessages((prev) => {
-                if (prev.length === 0) {
-                    return [{
-                        role: 'assistant',
-                        content: "Hi there! Welcome to Sarah's portfolio. How can I help you learn more about her work and experience?",
-                    }];
-                }
-                return prev;
-            });
+        if (open) {
+            setMessages((prev) => (prev.length ? prev : [{ role: 'assistant', content: GREETING }]));
         }
     }, [open]);
 
     return (
-        <div className="fixed bottom-4 right-4 z-20 pointer-events-none rounded">
-            <div className="pointer-events-auto flex flex-col items-end gap-2">
-                {/* Button */}
-                {!open && (
-                    <div className="absolute bottom-0 right-0">
-                        <button onClick={() => setOpen(true)} className="bg-indigo-400 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg hover:bg-indigo-600 cursor-pointer">
-                            💬
-                        </button>
-                    </div>
-                )}
-                {/* Chat Window */}
-                <AnimatePresence>
-                    {open && (
-                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.25 }} className={`w-80 h-96 rounded-xl shadow-lg flex flex-col ${isDarkTheme === true ? "chatbot-dark" : "chatbot-light"}`}>
-                            {/* Header */}
-                            <div className={`flex justify-between items-center p-2 rounded-t-xl ${isDarkTheme ? "chatbot-header-dark" : "chatbot-header-light"}`}>
-                                <h3 className="text-sm font-semibold px-2">Chat with SarahBot</h3>
-                                <button onClick={() => setOpen(false)} className={`text-lg font-bold cursor-pointer rounded-full px-2 ${isDarkTheme ? "chatbot-icon-dark" : "chatbot-icon-light"}`}>
-                                    ✕
-                                </button>
-                            </div>
+        <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end">
+            <AnimatePresence>
+                {open && (
+                    <MotionDiv
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.2 }}
+                        className="mb-3 flex h-[520px] max-h-[calc(100dvh-6rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-bg-base text-left shadow-medium"
+                    >
+                        {/* Header */}
+                        <div className="flex h-12 shrink-0 items-center justify-between border-b border-border-gray pr-2 pl-4">
+                            <h3 className="text-body font-semibold text-text-primary">Chat with SarahBot</h3>
+                            <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close chat">
+                                <X size={16} />
+                            </Button>
+                        </div>
 
-                            {/* Messages */}
-                            <div className="flex-1 overflow-y-auto p-3 space-y-2 flex flex-col">
-                                {messages.map((msg, i) => (
-                                    <div key={i} className={`text-sm p-2 rounded-md w-fit whitespace-pre-wrap break-words ${ msg.role === 'user' ? isDarkTheme ? 'chatbot-message-user-dark self-end text-left' : 'chatbot-message-user-light self-end text-left' : isDarkTheme ? 'chatbot-message-bot-dark self-start text-left' : 'chatbot-message-bot-light self-start text-left' }`}>
-                                        <ReactMarkdown>{msg.content}</ReactMarkdown>
-                                    </div>
-                                ))}
-                                {loading && (
-                                    <div className={`text-sm p-2 rounded-md max-w-[70%] w-fit self-start text-left animate-pulse ${isDarkTheme ? 'chatbot-message-user-dark' : 'chatbot-message-user-light'}`}>
-                                        Typing...
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Prompts */}
-                            <div className={`w-full overflow-x-auto px-2 py-1 flex gap-2 border-t ${isDarkTheme ? 'border-gray-700 bg-neutral-900' : 'border-gray-300 bg-gray-300'}`}>
-                                {[
-                                    'Tell me about Sarah',
-                                    'What projects has she done?',
-                                    'What is Management Engineering?',
-                                ].map((prompt, index) => (
-                                    <button key={index} onClick={() => {
-                                        setInput('');
-                                        setMessages((prev) => [...prev, { role: 'user', content: prompt }]);
-                                        setLoading(true);
-                                        axios.post('https://chatbot-476r.onrender.com/api/chat', { message: prompt })
-                                        .then((res) => {
-                                            const assistantMessage = {
-                                                role: 'assistant',
-                                                content: res.data.reply || 'No reply from Gemini.',
-                                            };
-                                            setMessages((prev) => [...prev, assistantMessage]);
-                                        }).catch((err) => {
-                                            console.error('Prompt error:', err);
-                                            setMessages((prev) => [
-                                                ...prev,
-                                                { role: 'assistant', content: 'Gemini failed to reply.' },
-                                            ]);
-                                        }).finally(() => setLoading(false));
-                                    }} className={`${isDarkTheme ? 'chatbot-prompt-dark' : 'chatbot-prompt-light'} whitespace-nowrap text-sm px-3 py-1 rounded-full transition cursor-pointer`}>
-                                    {prompt}
-                                </button>
+                        {/* Messages */}
+                        <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-4 py-3">
+                            {messages.map((msg, i) => (
+                                <div
+                                    key={i}
+                                    className={clsx(
+                                        'max-w-[85%] rounded-2xl px-3 py-2 text-body-small leading-5 break-words [&_ol]:list-decimal [&_ol]:pl-4 [&_p+p]:mt-2 [&_ul]:list-disc [&_ul]:pl-4',
+                                        msg.role === 'user'
+                                            ? 'self-end bg-control-primary text-text-inverse'
+                                            : 'self-start bg-bg-tertiary text-text-primary'
+                                    )}
+                                >
+                                    <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                </div>
                             ))}
-                            </div>
+                            {loading && (
+                                <div className="self-start animate-pulse rounded-2xl bg-bg-tertiary px-3 py-2 text-body-small text-text-secondary">
+                                    Typing…
+                                </div>
+                            )}
+                            <div ref={chatRef} />
+                        </div>
 
-                            {/* Input */}
-                            <div className="border-t dark:border-gray-700 flex p-2">
-                                <input type="text" className={`flex-1 rounded-l-md px-2 py-1 text-sm focus:outline-none border ${isDarkTheme ? "chatbot-input-dark" : "chatbot-input-light"}`} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && sendMessage()} placeholder="Ask me anything..."/>
-                                <button onClick={sendMessage} className="bg-indigo-400 hover:bg-indigo-600 text-white px-3 rounded-r-md text-sm cursor-pointer">
-                                    Send
-                                </button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
+                        {/* Suggested prompts */}
+                        <div className="flex shrink-0 gap-1.5 overflow-x-auto border-t border-border-gray px-3 py-2">
+                            {PROMPTS.map((prompt) => (
+                                <Button key={prompt} size="sm" className="shrink-0" onClick={() => sendMessage(prompt)} disabled={loading}>
+                                    {prompt}
+                                </Button>
+                            ))}
+                        </div>
+
+                        {/* Input */}
+                        <form
+                            className="flex shrink-0 gap-2 border-t border-border-gray p-3"
+                            onSubmit={(e) => { e.preventDefault(); sendMessage(input); }}
+                        >
+                            <Input
+                                className="flex-1"
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                placeholder="Ask me anything..."
+                                aria-label="Message"
+                            />
+                            <Button variant="primary" size="icon" type="submit" aria-label="Send" disabled={!input.trim() || loading} className="h-9 w-9">
+                                <ArrowUp size={16} />
+                            </Button>
+                        </form>
+                    </MotionDiv>
+                )}
+            </AnimatePresence>
+
+            <button
+                type="button"
+                onClick={() => setOpen(o => !o)}
+                aria-label={open ? 'Close chat' : 'Open chat'}
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-control-primary text-text-inverse shadow-medium transition-colors duration-150 hover:bg-control-primary-hover focus-visible:shadow-low-focus focus-visible:outline-none"
+            >
+                {open ? <X size={18} /> : <MessageCircle size={18} />}
+            </button>
         </div>
     );
 }
