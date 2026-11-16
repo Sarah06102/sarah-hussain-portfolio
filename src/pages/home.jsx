@@ -18,10 +18,11 @@ export const Home = () => {
     const { displayedText, done, retrigger } = useTypewriter(GREETING, 70);
 
     return (
-        <div className="min-h-screen overflow-x-clip bg-bg-base text-left font-sans text-text-primary antialiased">
+        <div className="relative min-h-screen overflow-x-clip bg-bg-base text-left font-sans text-text-primary antialiased">
+            <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[560px]" aria-hidden="true" />
             <NavBar />
 
-            <div className="mx-auto max-w-[720px] px-4 sm:px-6">
+            <div className="relative mx-auto max-w-[720px] px-4 sm:px-6">
                 {/* ── Hero ── */}
                 <header id="Home" className="animate-enter scroll-mt-16 pt-20 pb-12">
                     <h1

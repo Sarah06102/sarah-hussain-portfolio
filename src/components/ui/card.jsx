@@ -6,7 +6,7 @@ export const Card = ({ as = 'div', interactive = false, className, ...props }) =
     return (
         <Tag
             className={clsx(
-                'rounded-xl bg-bg-base shadow-low',
+                'rounded-xl bg-control-bg shadow-low',
                 interactive && 'transition-shadow duration-150 hover:shadow-low-hover',
                 className
             )}

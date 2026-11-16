@@ -60,7 +60,7 @@ export default function Chatbot() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="mb-3 flex h-[520px] max-h-[calc(100dvh-6rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-bg-base text-left shadow-medium"
+                        className="mb-3 flex h-[520px] max-h-[calc(100dvh-6rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-control-bg text-left shadow-medium"
                     >
                         {/* Header */}
                         <div className="flex h-12 shrink-0 items-center justify-between border-b border-border-gray pr-2 pl-4">

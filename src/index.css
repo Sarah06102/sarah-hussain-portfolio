@@ -2,50 +2,52 @@
 
 /* ══ Palermo foundation ═══════════════════════════════════════ */
 :root {
-  --p-bg-base: #ffffff;
-  --p-bg-secondary: #fafafa;
-  --p-bg-tertiary: #f5f5f5;
-  --p-bg-header: color-mix(in srgb, #ffffff 70%, transparent);
+  --p-bg-base: #fbfaff;
+  --p-bg-secondary: #f6f4fc;
+  --p-bg-tertiary: #f1eef9;
+  --p-bg-header: color-mix(in srgb, #fbfaff 70%, transparent);
   --p-control-bg: #ffffff;
-  --p-control-hover: #f5f5f5;
+  --p-control-hover: #f3f0fa;
   --p-control-primary: #18181a;
   --p-control-primary-hover: #2c2c2e;
   --p-text-primary: #18181a;
   --p-text-secondary: #737373;
   --p-text-tertiary: #969696;
   --p-text-inverse: #ffffff;
-  --p-border-gray: #eeeeee;
+  --p-border-gray: #ece9f5;
   --p-accent: oklch(62.7% 0.265 303.9);
   --p-accent-muted: oklch(97.7% 0.014 308.299);
   --p-green: oklch(62.695% 0.18045 148.232);
   --p-red: oklch(63.7% 0.237 25.331);
-  --p-shadow-stroke: #ebebeb;
-  --p-shadow-stroke-hover: #dedede;
+  --p-shadow-stroke: #e9e5f3;
+  --p-shadow-stroke-hover: #dcd6ec;
   --p-shadow-2: rgba(0, 0, 0, 0.05);
+  --p-glow: oklch(62.7% 0.265 303.9 / 0.10);
   --p-focus-ring: color-mix(in oklch, var(--p-accent) 25%, transparent);
 }
 
 :root.dark {
-  --p-bg-base: #121110;
-  --p-bg-secondary: #1e1d1c;
-  --p-bg-tertiary: #272625;
-  --p-bg-header: color-mix(in srgb, #121110 70%, transparent);
-  --p-control-bg: #252423;
-  --p-control-hover: #31302e;
+  --p-bg-base: #110e18;
+  --p-bg-secondary: #1a1524;
+  --p-bg-tertiary: #241e30;
+  --p-bg-header: color-mix(in srgb, #110e18 70%, transparent);
+  --p-control-bg: #1c1727;
+  --p-control-hover: #2a2338;
   --p-control-primary: #f5f4f2;
   --p-control-primary-hover: #ecebe9;
-  --p-text-primary: #ecebe9;
-  --p-text-secondary: #aaa8a5;
-  --p-text-tertiary: #898784;
+  --p-text-primary: #ece9f3;
+  --p-text-secondary: #a9a4b5;
+  --p-text-tertiary: #8a8498;
   --p-text-inverse: #0f0e0d;
-  --p-border-gray: #2e2d2b;
+  --p-border-gray: #2a2438;
   --p-accent: oklch(0.714 0.203 305.504);
   --p-accent-muted: oklch(0.291 0.149 302.717 / 0.5);
   --p-green: oklch(0.792 0.209 151.711);
   --p-red: oklch(0.704 0.191 22.216);
-  --p-shadow-stroke: #2c2b29;
-  --p-shadow-stroke-hover: #3a3937;
+  --p-shadow-stroke: #2a2438;
+  --p-shadow-stroke-hover: #3a3150;
   --p-shadow-2: rgba(0, 0, 0, 0.1);
+  --p-glow: oklch(0.714 0.203 305.504 / 0.14);
 }
 
 @theme inline {
@@ -124,6 +126,9 @@
   -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
           mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
+
+/* ── Hero glow ── */
+.hero-glow { background: radial-gradient(ellipse 60% 100% at 50% 0%, var(--p-glow), transparent 70%); }
 
 /* ── 3-D flip ── */
 .flip-perspective { perspective: 1000px; }
