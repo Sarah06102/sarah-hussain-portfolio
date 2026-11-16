@@ -1,27 +1,23 @@
+import { useEffect } from 'react'
 import useLocalStorage from 'use-local-storage'
-
-console.log("Toggle button component loaded");
+import { Moon, Sun } from 'lucide-react'
 
 export const ToggleBtn = () => {
     const [isDarkTheme, setDarkTheme] = useLocalStorage("isDarkTheme", false);
-    document.documentElement.classList.toggle('dark', isDarkTheme);
-    const Toggle = ({handleChange, isChecked}) => {
 
-        return (
-            <div className="toggle-btn hidden md:flex">
-                <input type="checkbox" id="check" className="toggle" onChange={handleChange} checked={isChecked} />
-                <label htmlFor="check">{isChecked ? 'Light Mode' : 'Dark Mode'}</label>
-            </div>
-        );
-    };
-    
+    useEffect(() => {
+        document.documentElement.classList.toggle('dark', isDarkTheme);
+        document.documentElement.style.backgroundColor = '';
+    }, [isDarkTheme]);
+
     return (
-        <div className={isDarkTheme ? "dark" : ""}>
-            <Toggle isChecked={isDarkTheme} handleChange={() => { 
-                console.log("Toggle clicked");
-                const changeTheme = !isDarkTheme; setDarkTheme(changeTheme); 
-                console.log("Setting theme to:", changeTheme);
-                document.documentElement.classList.toggle('dark', changeTheme);}} />
-        </div>
-    )
-}
+        <button
+            type="button"
+            onClick={() => setDarkTheme(!isDarkTheme)}
+            aria-label={isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-control-hover hover:text-text-primary focus-visible:shadow-low-focus focus-visible:outline-none"
+        >
+            {isDarkTheme ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+    );
+};
