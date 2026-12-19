@@ -16,18 +16,18 @@ const ProjectData = [
         skills: ["React", "Firebase", "Chrome API", "Tailwind CSS"],
         github: "https://github.com/Sarah06102/TrackMyApps",
     },
-    {
-        name: "MyPassVault",
-        description: "Web-based password manager with secure credential storage, strong password generation, and strength validation with customizable rules.",
-        skills: ["React", "Django", "Tailwind CSS", "RESTful API", "PostgreSQL"],
-        github: "https://github.com/Sarah06102/MyPassVault",
-    },
-    {
-        name: "TravelBuddy",
-        description: "Full-stack MERN travel planner and expense tracker with itinerary creation, real-time budget tracking, and spending visualizations.",
-        skills: ["React", "Node.js", "Express.js", "MongoDB", "RESTful API"],
-        github: "https://github.com/Sarah06102/TravelBuddy",
-    },
+    // {
+    //     name: "MyPassVault",
+    //     description: "Web-based password manager with secure credential storage, strong password generation, and strength validation with customizable rules.",
+    //     skills: ["React", "Django", "Tailwind CSS", "RESTful API", "PostgreSQL"],
+    //     github: "https://github.com/Sarah06102/MyPassVault",
+    // },
+    // {
+    //     name: "TravelBuddy",
+    //     description: "Full-stack MERN travel planner and expense tracker with itinerary creation, real-time budget tracking, and spending visualizations.",
+    //     skills: ["React", "Node.js", "Express.js", "MongoDB", "RESTful API"],
+    //     github: "https://github.com/Sarah06102/TravelBuddy",
+    // },
 ];
 
 const InProgressProjectData = [
@@ -38,15 +38,21 @@ const InProgressProjectData = [
         github: "https://github.com/Sarah06102/CodeScope",
     },
     {
-        name: "AutoTrack",
-        description: "Expense tracker that automates spending logs, sets budgets, and visualizes financial habits with real-time sync and personalized insights.",
-        skills: ["Django", "React", "PostgreSQL"],
+        name: "SongScape",
+        description: "Personalized music analytics and discovery platform that integrates with Spotify to visualize listening habits, explore top artists and tracks, and generate tailored music recommendations.",
+        skills: ["React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Spotify API", "Tailwind CSS"],
+        github: "https://github.com/Sarah06102/SongScape",
     },
-    {
-        name: "InvestSmart",
-        description: "Stock prediction app using historical market data and sentiment analysis to forecast trends and give personalized buy/hold/sell signals.",
-        skills: ["React", "Flask", "PostgreSQL", "scikit-learn", "pandas"],
-    },
+    // {
+    //     name: "AutoTrack",
+    //     description: "Expense tracker that automates spending logs, sets budgets, and visualizes financial habits with real-time sync and personalized insights.",
+    //     skills: ["Django", "React", "PostgreSQL"],
+    // },
+    // {
+    //     name: "InvestSmart",
+    //     description: "Stock prediction app using historical market data and sentiment analysis to forecast trends and give personalized buy/hold/sell signals.",
+    //     skills: ["React", "Flask", "PostgreSQL", "scikit-learn", "pandas"],
+    // },
 ];
 
 const ProjectCard = ({ project, inProgress }) => (
